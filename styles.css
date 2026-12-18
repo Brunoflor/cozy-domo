@@ -216,8 +216,12 @@ html.intro-seen .intro {
 }
 
 .intro-title {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 0.28em;
   margin: 0;
-  max-width: 18rem;
+  max-width: min(90vw, 34rem);
   color: var(--orange);
   font-family: var(--display);
   font-size: clamp(2.05rem, 10vw, 4.25rem);
@@ -231,6 +235,8 @@ html.intro-seen .intro {
 }
 
 .intro-title.is-chars {
+  flex-wrap: nowrap;
+  column-gap: 0.03em;
   max-width: none;
   font-size: clamp(1.4rem, 7vw, 3.3rem);
   letter-spacing: 0.03em;
@@ -239,14 +245,6 @@ html.intro-seen .intro {
 
 .intro-piece {
   display: inline-block;
-}
-
-.intro-piece + .intro-piece {
-  margin-inline-start: 0.28em;
-}
-
-.intro-title.is-chars .intro-piece + .intro-piece {
-  margin-inline-start: 0.03em;
 }
 
 .intro.is-play .intro-logo,
@@ -1238,17 +1236,49 @@ html.intro-seen .intro {
 }
 
 @media (min-width: 768px) {
+  /* Desktop: the page spreads across the screen in rows of five icons. */
+  .wrap {
+    width: min(100% - 4rem, 62rem);
+  }
+
   .grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.5rem 1.25rem;
   }
 
   .grid li:last-child:nth-child(3n + 1) {
     grid-column: auto;
   }
 
-  /* Two tiles left on the last row: center them in columns 2 and 3. */
-  .grid li:nth-last-child(2):nth-child(4n + 1) {
+  /* One tile left on the last row: center it. */
+  .grid li:last-child:nth-child(5n + 1) {
+    grid-column: 3;
+  }
+
+  /* Three tiles left on the last row: center them in columns 2 to 4. */
+  .grid li:nth-last-child(3):nth-child(5n + 1) {
     grid-column: 2;
+  }
+
+  /* Turntable pinned to the top-left corner of the screen, language to the top-right. */
+  .header-bar {
+    position: absolute;
+    z-index: 3;
+    top: calc(1.5rem + env(safe-area-inset-top));
+    left: 1.75rem;
+    right: 1.75rem;
+    width: auto;
+  }
+
+  /* Bigger turntable on desktop. */
+  .player {
+    width: 5rem;
+    height: 5rem;
+  }
+
+  .player-disc {
+    max-width: none;
+    max-height: none;
   }
 
   .sheet[open] {
@@ -1282,8 +1312,8 @@ html.intro-seen .intro {
   }
 
   .player {
-    width: 4rem;
-    height: 4rem;
+    width: 5.5rem;
+    height: 5.5rem;
   }
 }
 
