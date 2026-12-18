@@ -1238,6 +1238,19 @@ html.intro-seen .intro {
 }
 
 @media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .grid li:last-child:nth-child(3n + 1) {
+    grid-column: auto;
+  }
+
+  /* Two tiles left on the last row: center them in columns 2 and 3. */
+  .grid li:nth-last-child(2):nth-child(4n + 1) {
+    grid-column: 2;
+  }
+
   .sheet[open] {
     position: fixed;
     inset: 0;
